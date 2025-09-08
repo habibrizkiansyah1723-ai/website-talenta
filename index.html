@@ -1,467 +1,198 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TALENTA JAYA - Kursus Mengemudi</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Reset & Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        /* Header & Navigation */
-        header {
-            background-color: #fff;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-        }
-        
-        .logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: #2c3e50;
-        }
-        
-        .logo span {
-            color: #e74c3c;
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        nav ul li {
-            margin-left: 25px;
-        }
-        
-        nav ul li a {
-            text-decoration: none;
-            color: #2c3e50;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        nav ul li a:hover {
-            color: #e74c3c;
-        }
-        
-        .menu-toggle {
-            display: none;
-            font-size: 24px;
-            cursor: pointer;
-        }
-        
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80') no-repeat center center/cover;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            color: #fff;
-            text-align: center;
-            padding-top: 80px;
-        }
-        
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-        
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-        }
-        
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        
-        .btn-primary {
-            background-color: #e74c3c;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background-color: #c0392b;
-            transform: translateY(-3px);
-        }
-        
-        .btn-secondary {
-            background-color: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-        
-        .btn-secondary:hover {
-            background-color: white;
-            color: #333;
-            transform: translateY(-3px);
-        }
-        
-        /* Tagline Section */
-        .tagline {
-            background-color: #f8f9fa;
-            padding: 80px 0;
-            text-align: center;
-        }
-        
-        .tagline-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .tagline h2 {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-            color: #2c3e50;
-        }
-        
-        .tagline p {
-            font-size: 1.2rem;
-            color: #7f8c8d;
-            margin-bottom: 40px;
-        }
-        
-        /* Call to Action */
-        .cta {
-            background-color: #2c3e50;
-            color: white;
-            padding: 50px 0;
-            text-align: center;
-        }
-        
-        .cta h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-        }
-        
-        .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-        }
-        
-        /* Footer */
-        footer {
-            background-color: #34495e;
-            color: white;
-            padding: 40px 0;
-            text-align: center;
-        }
-        
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            gap: 30px;
-        }
-        
-        .footer-section {
-            flex: 1;
-            min-width: 250px;
-        }
-        
-        .footer-section h4 {
-            margin-bottom: 20px;
-            font-size: 1.2rem;
-        }
-        
-        .footer-section ul {
-            list-style: none;
-        }
-        
-        .footer-section ul li {
-            margin-bottom: 10px;
-        }
-        
-        .footer-section ul li a {
-            color: #ecf0f1;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-section ul li a:hover {
-            color: #e74c3c;
-        }
-        
-        .social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .social-icons a {
-            color: white;
-            font-size: 1.5rem;
-            transition: color 0.3s;
-        }
-        
-        .social-icons a:hover {
-            color: #e74c3c;
-        }
-        
-        .copyright {
-            margin-top: 40px;
-            border-top: 1px solid #5d6d7e;
-            padding-top: 20px;
-            font-size: 0.9rem;
-        }
-        
-        /* Responsive Styles */
-        @media (max-width: 992px) {
-            .hero h1 {
-                font-size: 2.8rem;
-            }
-            
-            .hero p {
-                font-size: 1.3rem;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-            
-            nav {
-                position: absolute;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                background-color: 093FB4;
-                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
-                transition: clip-path 0.4s ease;
-            }
-            
-            nav.active {
-                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-            }
-            
-            nav ul {
-                flex-direction: column;
-                padding: 20px;
-            }
-            
-            nav ul li {
-                margin: 10px 0;
-            }
-            
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            
-            .hero p {
-                font-size: 1.1rem;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                gap: 10px;
-            }
-            
-            .tagline h2 {
-                font-size: 2rem;
-            }
-        }
-        
-        @media (max-width: 576px) {
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-            
-            .tagline h2 {
-                font-size: 1.8rem;
-            }
-            
-            .tagline p {
-                font-size: 1rem;
-            }
-            
-            .footer-content {
-                flex-direction: column;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Talenta Jaya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body>
-    <!-- Header & Navigation -->
-    <header>
-        <div class="container header-container">
-            <div class="logo">TALENTA <span>JAYA</span></div>
-            <div class="menu-toggle">
-                <i class="fas fa-bars"></i>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#">HOME</a></li>
-                    <li><a href="#">ABOUT US</a></li>
-                    <li><a href="#">PAKET KURSUS</a></li>
-                    <li><a href="#">OUTLET</a></li>
-                    <li><a href="#">GALLERY</a></li>
-                    <li><a href="#">CONTACT</a></li>
-                </ul>
-            </nav>
+<body class="font-sans text-gray-800">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full bg-white/95 shadow-md z-50">
+    <div class="container mx-auto flex justify-between items-center px-6 py-4">
+      <a href="#" class="text-2xl font-bold text-blue-600 flex items-center gap-2">
+        <i class="fas fa-car"></i> TALENTA JAYA
+      </a>
+      <ul class="hidden md:flex gap-8 font-semibold">
+        <li><a href="#home" class="hover:text-blue-600">HOME</a></li>
+        <li><a href="#about" class="hover:text-blue-600">ABOUT US</a></li>
+        <li><a href="#packages" class="hover:text-blue-600">PAKET KURSUS</a></li>
+        <li><a href="#gallery" class="hover:text-blue-600">GALLERY</a></li>
+        <li><a href="#contact" class="hover:text-blue-600">CONTACT</a></li>
+      </ul>
+      <div class="md:hidden text-2xl cursor-pointer" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="pt-32 pb-20 bg-gradient-to-r from-blue-600 to-blue-800 text-white relative">
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="max-w-xl">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+          BELAJAR NYAMAN <br> MENGEMUDI AMAN
+        </h1>
+        <p class="text-lg opacity-90 mb-8">
+          Talenta Jaya siap menemani belajar Anda dari nol sampai mahir dengan instruktur profesional dan metode terbaik.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="tel:+628123456789" class="bg-yellow-500 hover:bg-yellow-600 px-6 py-3 rounded-lg font-semibold shadow-md inline-flex items-center gap-2">
+            <i class="fas fa-phone"></i> HUBUNGI KAMI
+          </a>
+          <a href="#packages" class="border-2 border-white hover:bg-white hover:text-blue-700 px-6 py-3 rounded-lg font-semibold inline-flex items-center gap-2">
+            <i class="fas fa-info-circle"></i> LIHAT PAKET
+          </a>
         </div>
-    </header>
+      </div>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-content">
-            <h1>BELAJAR NYAMAN<br>MENGEMUDI AMAN</h1>
-            <p>Talenta Jaya Siap Menemani Belajar Anda Dari Nol sampai Mahir.</p>
-            <div class="hero-buttons">
-                <a href="#" class="btn btn-primary">DAFTAR SEKARANG</a>
-                <a href="#" class="btn btn-secondary">CALL US</a>
-            </div>
-        </div>
-    </section>
+  <!-- About -->
+  <section id="about" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <img src="/image/hero.png" alt="Tentang Kami" class="rounded-lg shadow-md">
+      <div>
+        <h2 class="text-3xl font-bold text-blue-800 mb-4">Tentang Talenta Jaya</h2>
+        <p class="mb-4">
+          Talenta Jaya adalah kursus mengemudi profesional yang telah dipercaya ribuan siswa. 
+          Dengan instruktur berpengalaman, kami menyediakan materi teori dan praktek lengkap agar siswa siap menghadapi berbagai kondisi jalan.
+        </p>
+        <ul class="space-y-2 text-gray-700">
+          <li><i class="fas fa-check text-blue-600 mr-2"></i> Instruktur bersertifikat</li>
+          <li><i class="fas fa-check text-blue-600 mr-2"></i> Mobil manual & matic terbaru</li>
+          <li><i class="fas fa-check text-blue-600 mr-2"></i> Jadwal fleksibel</li>
+          <li><i class="fas fa-check text-blue-600 mr-2"></i> Harga terjangkau</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- Tagline Section -->
-    <section class="tagline">
-        <div class="container tagline-content">
-            <h2>Mengapa Memilih Talenta Jaya?</h2>
-            <p>Kami menyediakan instruktur berpengalaman, kendaraan yang terawat, dan metode pembelajaran yang menyenangkan. Dengan lebih dari 10 tahun pengalaman, kami telah membantu ribuan siswa menjadi pengemudi yang handal dan percaya diri.</p>
-            <a href="#" class="btn btn-primary">Pelajari Lebih Lanjut</a>
-        </div>
-    </section>
+  <!-- Price List -->
+  <section id="packages" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-blue-800 mb-2">Price List Kursus Stir Mobil</h2>
+        <div class="w-20 h-1 bg-yellow-500 mx-auto"></div>
+      </div>
 
-    <!-- Call to Action -->
-    <section class="cta">
-        <div class="container">
-            <h3>Siap Mulai Perjalanan Mengemudi Anda?</h3>
-            <p>Hubungi kami sekarang untuk informasi lebih lanjut dan jadwal kursus.</p>
-            <a href="#" class="btn btn-secondary">HUBUNGI KAMI</a>
-        </div>
-    </section>
+      <!-- Manual -->
+      <h3 class="text-xl font-semibold text-yellow-600 mb-4">Biaya Kursus Manual <small class="text-gray-600">(Pendaftaran Rp. 20.000,-)</small></h3>
+      <div class="overflow-x-auto mb-10">
+        <table class="w-full border border-gray-300 text-center">
+          <thead class="bg-blue-600 text-white">
+            <tr>
+              <th class="px-4 py-3 border">Jumlah Pertemuan</th>
+              <th class="px-4 py-3 border">Senin s/d Jum'at</th>
+              <th class="px-4 py-3 border">Sabtu & Minggu</th>
+              <th class="px-4 py-3 border">Senin s/d Jum'at (Malam)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-blue-50 hover:bg-yellow-50">
+              <td class="px-4 py-3 border">6x</td>
+              <td class="px-4 py-3 border">Rp. 750.000</td>
+              <td class="px-4 py-3 border">Rp. 800.000</td>
+              <td class="px-4 py-3 border">Rp. 900.000</td>
+            </tr>
+            <tr class="hover:bg-yellow-50">
+              <td class="px-4 py-3 border">8x</td>
+              <td class="px-4 py-3 border">Rp. 950.000</td>
+              <td class="px-4 py-3 border">Rp. 1.000.000</td>
+              <td class="px-4 py-3 border">Rp. 1.100.000</td>
+            </tr>
+            <tr class="bg-blue-50 hover:bg-yellow-50">
+              <td class="px-4 py-3 border">10x</td>
+              <td class="px-4 py-3 border">Rp. 1.150.000</td>
+              <td class="px-4 py-3 border">Rp. 1.200.000</td>
+              <td class="px-4 py-3 border">Rp. 1.300.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>TALENTA JAYA</h4>
-                    <p>Kursus mengemudi terpercaya dengan pengalaman lebih dari 10 tahun.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Paket Kursus</a></li>
-                        <li><a href="#">Outlet</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact Us</h4>
-                    <ul>
-                        <li><i class="fas fa-map-marker-alt"></i> Jl. Contoh No. 123, Jakarta</li>
-                        <li><i class="fas fa-phone"></i> (021) 1234-5678</li>
-                        <li><i class="fas fa-envelope"></i> info@talentajaya.com</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2023 TALENTA JAYA. All Rights Reserved.</p>
-            </div>
-        </div>
-    </footer>
+      <!-- Matic -->
+      <h3 class="text-xl font-semibold text-yellow-600 mb-4">Biaya Kursus Matic <small class="text-gray-600">(Pendaftaran Rp. 20.000,-)</small></h3>
+      <div class="overflow-x-auto mb-10">
+        <table class="w-full border border-gray-300 text-center">
+          <thead class="bg-blue-600 text-white">
+            <tr>
+              <th class="px-4 py-3 border">Jumlah Pertemuan</th>
+              <th class="px-4 py-3 border">Senin s/d Jum'at</th>
+              <th class="px-4 py-3 border">Sabtu & Minggu</th>
+              <th class="px-4 py-3 border">Senin s/d Jum'at (Malam)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-blue-50 hover:bg-yellow-50">
+              <td class="px-4 py-3 border">6x</td>
+              <td class="px-4 py-3 border">Rp. 850.000</td>
+              <td class="px-4 py-3 border">Rp. 900.000</td>
+              <td class="px-4 py-3 border">Rp. 1.000.000</td>
+            </tr>
+            <tr class="hover:bg-yellow-50">
+              <td class="px-4 py-3 border">8x</td>
+              <td class="px-4 py-3 border">Rp. 1.050.000</td>
+              <td class="px-4 py-3 border">Rp. 1.100.000</td>
+              <td class="px-4 py-3 border">Rp. 1.200.000</td>
+            </tr>
+            <tr class="bg-blue-50 hover:bg-yellow-50">
+              <td class="px-4 py-3 border">10x</td>
+              <td class="px-4 py-3 border">Rp. 1.250.000</td>
+              <td class="px-4 py-3 border">Rp. 1.300.000</td>
+              <td class="px-4 py-3 border">Rp. 1.400.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <script>
-        // Mobile Menu Toggle
-        document.querySelector('.menu-toggle').addEventListener('click', function() {
-            document.querySelector('nav').classList.toggle('active');
-        });
+      <!-- Fortuner -->
+      <h3 class="text-xl font-semibold text-yellow-600 mb-4">Biaya Kursus Fortuner</h3>
+      <div class="overflow-x-auto mb-10">
+        <table class="w-full border border-gray-300 text-center">
+          <thead class="bg-blue-600 text-white">
+            <tr>
+              <th class="px-4 py-3 border">6x</th>
+              <th class="px-4 py-3 border">8x</th>
+              <th class="px-4 py-3 border">10x</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-blue-50 hover:bg-yellow-50">
+              <td class="px-4 py-3 border">Rp. 1.250.000</td>
+              <td class="px-4 py-3 border">Rp. 1.650.000</td>
+              <td class="px-4 py-3 border">Rp. 2.050.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-        // Close menu when clicking on a link
-        document.querySelectorAll('nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelector('nav').classList.remove('active');
-            });
-        });
+      <!-- Download Brosur -->
+      <div class="text-center mt-8">
+        <a href="/image/brosur.pdf" class="bg-blue-600 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold shadow-md inline-flex items-center gap-2">
+          Download Brosur
+        </a>
+      </div>
+    </div>
+  </section>
 
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
+  <!-- Contact -->
+  <section id="contact" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold text-blue-800 mb-4">Hubungi Kami</h2>
+      <p class="mb-6">Siap belajar mengemudi? Hubungi kami sekarang juga!</p>
+      <a href="https://wa.me/628123456789" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold shadow-md inline-flex items-center gap-2">
+        <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+      </a>
+    </div>
+  </section>
 
-        // Sticky header
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 50) {
-                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-            } else {
-                header.style.boxShadow = 'none';
-            }
-        });
-    </script>
+  <!-- Footer -->
+  <footer class="bg-blue-800 text-white py-6 text-center">
+    <p>&copy; 2025 Talenta Jaya. All rights reserved.</p>
+  </footer>
+
 </body>
 </html>
